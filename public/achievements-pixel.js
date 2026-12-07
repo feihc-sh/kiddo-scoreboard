@@ -21,7 +21,7 @@
 // 牌级规则的单一事实源是 /shared/achievement-tiers.js (window.ACHIEVEMENT_TIERS),
 // 与 admin 发放面板、后端 src/utils/achievements.ts 同构 —— 本页不另立一套档位表。
 
-const API = '';                     // same origin
+const API = window.location.origin.includes('github.io') || window.location.origin !== '' && window.location.protocol === 'https:' && !window.location.hostname.startsWith('127.') && !window.location.hostname.startsWith('localhost') && !window.location.hostname.endsWith('.pages.dev') ? 'https://kiddo-scoreboard.pages.dev' : '';                     // same origin
 const CHILD_USER_ID = 2;           // 与 public/app.js + public/shop.js 同惯例 (M5 换真实鉴权)
 
 /** 档位规则的单一事实源 (classic script 注入的全局)。 */

@@ -37,6 +37,40 @@ export interface Env {
 
 const app = new Hono<{ Bindings: Env }>();
 
+// Phase: GitHub Pages mirror (feature/github-pages-mirror)
+// CORS allow-list middleware. The static frontend is also served from
+// https://feihc-sh.github.io/kiddo-scoreboard/ (GitHub Pages mirror); the API
+// on pages.dev must answer cross-origin requests from that origin only.
+// Everything else (including other github.io sites) gets no CORS headers.
+// NOTE: same-origin requests (pages.dev itself) never hit this middleware path
+// because browsers don't send Origin on same-origin GET/HEAD.
+const ALLOWED_ORIGINS = new Set(['https://feihc-sh.github.io']);
+
+app.use('*', async (c, next) => {
+  const origin = c.req.header('Origin');
+  const isPreflight = c.req.method === 'OPTIONS';
+  const allowed = origin !== undefined && ALLOWED_ORIGINS.has(origin);
+
+  if (isPreflight) {
+    if (!allowed) return new Response(null, { status: 404 });
+    return new Response(null, {
+      status: 204,
+      headers: {
+        'Access-Control-Allow-Origin': origin,
+        'Access-Control-Allow-Methods': 'GET, POST, PUT, PATCH, DELETE',
+        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Max-Age': '86400',
+        Vary: 'Origin',
+      },
+    });
+  }
+  await next();
+  if (allowed) {
+    c.res.headers.set('Access-Control-Allow-Origin', origin);
+    c.res.headers.append('Vary', 'Origin');
+  }
+});
+
 app.get('/', (c) =>
   c.json({
     message: 'Kiddo Scoreboard v0',

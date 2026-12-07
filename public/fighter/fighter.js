@@ -531,7 +531,7 @@
       const iconWrap = document.createElement('span');
       const iconImg = document.createElement('img');
       iconImg.className = 'shop-item-icon';
-      iconImg.src = `/assets/fighter/equip-${item.type}.png`;
+      iconImg.src = `../assets/fighter/equip-${item.type}.png`;
       iconImg.alt = item.name;
       iconImg.onerror = function () {
         iconImg.style.display = 'none';
@@ -961,7 +961,7 @@
    * @returns {Promise<string|null>}
    */
   async function loadAsset(filename) {
-    const url = `/assets/fighter/${filename}`;
+    const url = `../assets/fighter/${filename}`;
     try {
       const res = await fetch(url, { method: 'HEAD' });
       return res.ok ? url : null;

@@ -1,0 +1,52 @@
+# Deploy the static frontend mirror to GitHub Pages.
+#
+# Purpose: kiddo-scoreboard.pages.dev is slow from mainland China (no CF nodes
+# there + pages.dev DNS pollution). This workflow publishes the same static
+# files from public/ to https://feihc-sh.github.io/kiddo-scoreboard/ which is
+# reachable via GitHub's fastly edges.
+#
+# API calls: the frontend JS detects the github.io origin at runtime and points
+# `API` at https://kiddo-scoreboard.pages.dev. The worker (src/worker.ts) has a
+# CORS allow-list middleware that answers ONLY https://feihc-sh.github.io.
+# Admin panel login does NOT work from the mirror by design (session cookie is
+# SameSite=Strict, so cross-origin requests never carry it).
+name: Deploy static mirror to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'public/**'
+      - '.github/workflows/pages-mirror.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-mirror
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

@@ -11,7 +11,7 @@
 
 import { medalSVG, TIER_ORDER, TIER_COLORS } from './medals.js';
 
-const API = '';                     // same origin
+const API = window.location.origin.includes('github.io') || window.location.origin !== '' && window.location.protocol === 'https:' && !window.location.hostname.startsWith('127.') && !window.location.hostname.startsWith('localhost') && !window.location.hostname.endsWith('.pages.dev') ? 'https://kiddo-scoreboard.pages.dev' : '';                     // same origin
 const CHILD_USER_ID = 2;           // 与 public/app.js + public/shop.js 同惯例 (M5 换真实鉴权)
 const SOUND_PREF_KEY = 'kiddo_achievements_sound_on';
 
