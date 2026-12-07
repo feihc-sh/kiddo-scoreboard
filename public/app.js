@@ -5,7 +5,7 @@ const DEFAULT_TASK_ICON = (typeof window !== 'undefined' && window.DEFAULT_TASK_
 // Vanilla JS, no framework. Calls real backend APIs (M1-M7).
 // CHILD_USER_ID = 2 (hardcoded; auth swap is M5-later).
 
-const API = '';  // same origin
+const API = window.location.origin.includes('github.io') || window.location.origin !== '' && window.location.protocol === 'https:' && !window.location.hostname.startsWith('127.') && !window.location.hostname.startsWith('localhost') && !window.location.hostname.endsWith('.pages.dev') ? 'https://kiddo-scoreboard.pages.dev' : '';  // same origin
 const CHILD_USER_ID = 2;
 
 const $ = (sel) => document.querySelector(sel);
@@ -2243,7 +2243,7 @@ function bindEvents() {
   });
   // M4: tap balance-card (3rd, coins) → open /shop.html (Q5 06-11 拍板 (a))
   // CSS uses cursor:pointer (set in app.css balance-card.coins rule) for affordance.
-  $('#card-coins')?.addEventListener('click', () => { window.location.href = '/shop.html'; });
+  $('#card-coins')?.addEventListener('click', () => { window.location.href = 'shop.html'; });
 
   // Item #011 §3: init running map section
   initRunningMap();

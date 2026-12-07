@@ -5,7 +5,7 @@
 // On 429, shows lockout banner.
 // On other failure, shows sticky error banner.
 
-const API = '';  // same origin
+const API = window.location.origin.includes('github.io') || window.location.origin !== '' && window.location.protocol === 'https:' && !window.location.hostname.startsWith('127.') && !window.location.hostname.startsWith('localhost') && !window.location.hostname.endsWith('.pages.dev') ? 'https://kiddo-scoreboard.pages.dev' : '';  // same origin
 const MAX_LEN = 8;
 const MIN_LEN = 4;
 
@@ -94,7 +94,7 @@ async function login() {
 
     if (r.ok) {
       // 200 → success, redirect to dashboard
-      window.location.href = '/admin/';
+      window.location.href = './';
       return;
     }
 
@@ -207,7 +207,7 @@ async function redirectIfSessionAlive() {
   try {
     const r = await fetch(API + '/api/admin/auth/me', { credentials: 'same-origin' });
     if (r.ok) {
-      window.location.replace('/admin/');
+      window.location.replace('./');
       return true;
     }
   } catch { /* offline / server down — 正常显示登录页 */ }

@@ -138,8 +138,12 @@ describe('admin.js 成就发放面板接线', () => {
   });
 
   it('admin/index.html loads the shared tier rules before admin.js', () => {
-    const tiersIdx = html.indexOf('/shared/achievement-tiers.js');
-    const adminIdx = html.indexOf('/admin/admin.js');
+    // 2026-12-07: GitHub Pages mirror (feature/github-pages-mirror) switched
+    // admin/index.html to relative paths ('../shared/...'), so the literal
+    // root-absolute strings no longer exist. Intent unchanged: tier rules
+    // script tag must still appear before admin.js script tag.
+    const tiersIdx = html.indexOf('achievement-tiers.js');
+    const adminIdx = html.indexOf('admin.js?v=');
     expect(tiersIdx).toBeGreaterThan(-1);
     expect(adminIdx).toBeGreaterThan(-1);
     expect(tiersIdx).toBeLessThan(adminIdx);

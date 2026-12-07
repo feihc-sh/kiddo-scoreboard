@@ -7,7 +7,7 @@
 //  so the UI is never blank — matches the previous behaviour exactly.)
 const DEFAULT_TASK_ICON = (typeof window !== 'undefined' && window.DEFAULT_TASK_ICON) || '⭐';
 
-const API = '';                  // same origin
+const API = window.location.origin.includes('github.io') || window.location.origin !== '' && window.location.protocol === 'https:' && !window.location.hostname.startsWith('127.') && !window.location.hostname.startsWith('localhost') && !window.location.hostname.endsWith('.pages.dev') ? 'https://kiddo-scoreboard.pages.dev' : '';                  // same origin
 const CHILD_USER_ID = 2;         // kiddo user (hardcoded; matches seeds/local.sql)
 
 const $ = (sel) => document.querySelector(sel);
@@ -84,7 +84,7 @@ async function api(method, path, body) {
   if (!r.ok) {
     if (r.status === 401) {
       // Not authenticated — bounce to login page.
-      window.location.href = '/admin/login';
+      window.location.href = 'login';
       return Promise.reject(new Error('UNAUTHORIZED'));
     }
     const code = data?.error?.code || 'HTTP_' + r.status;
@@ -832,14 +832,14 @@ function renderSeasons() {
   const wallLink = $('#link-achievement-wall');
   if (wallLink) {
     wallLink.href = current
-      ? `/achievements.html?season_id=${current.id}`
-      : '/achievements.html';
+      ? `../achievements.html?season_id=${current.id}`
+      : '../achievements.html';
   }
   if (!list) return;
   list.innerHTML = '';
   state.seasons.forEach(function (s) {
     const isCurrent = s.is_current === 1;
-    const wall = `/achievements.html?season_id=${s.id}`;
+    const wall = `../achievements.html?season_id=${s.id}`;
     list.appendChild(rowEl(
       '<div class="pm-row-main">' +
         '<div class="pm-row-title">' +
@@ -1459,7 +1459,7 @@ async function hardDeleteCompletion(id) {
 
 async function doLogout() {
   try { await api('POST', '/api/admin/auth/logout'); } catch (_) {}
-  window.location.href = '/admin/login';
+  window.location.href = 'login';
 }
 
 // ---------- 成就系统动作 (spec §3 / §5 / §7) ----------
